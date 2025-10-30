@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Productos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>CRUD de Productos</h1>
+
+  <button id="logoutBtn">Cerrar Sesión</button>
+
+  <form id="productoForm">
+    <input type="text" id="nombre" placeholder="Nombre" required>
+    <input type="text" id="categoria" placeholder="Categoría" required>
+    <input type="text" id="marca" placeholder="Marca" required>
+    <input type="number" id="precio" placeholder="Precio" required>
+    <button type="submit">Agregar</button>
+  </form>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Marca</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaProductos"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
