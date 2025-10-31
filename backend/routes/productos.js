@@ -17,14 +17,18 @@ router.get("/", async (req, res) => {
 // Agregar producto
 router.post("/", async (req, res) => {
   try {
-    const { nombre, categoria, precio, stock } = req.body;
+    const { nombre, categoria, marca, precio, stock, descripcion } = req.body;
+
     const result = await pool.query(
-      "INSERT INTO productos (nombre, categoria, precio, stock) VALUES ($1, $2, $3, $4) RETURNING *",
-      [nombre, categoria, precio, stock]
+      `INSERT INTO productos (nombre, categoria, marca, precio, stock, descripcion)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING *`,
+      [nombre, categoria, marca, precio, stock, descripcion]
     );
+
     res.json(result.rows[0]);
   } catch (err) {
-    console.error(err);
+    console.error("Error al agregar producto:", err);
     res.status(500).json({ error: "Error al agregar producto" });
   }
 });
@@ -33,26 +37,31 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { nombre, categoria, precio, stock } = req.body;
+    const { nombre, categoria, marca, precio, stock, descripcion } = req.body;
+
     const result = await pool.query(
-      "UPDATE productos SET nombre=$1, categoria=$2, precio=$3, stock=$4 WHERE id=$5 RETURNING *",
-      [nombre, categoria, precio, stock, id]
+      `UPDATE productos
+       SET nombre=$1, categoria=$2, marca=$3, precio=$4, stock=$5, descripcion=$6
+       WHERE id=$7
+       RETURNING *`,
+      [nombre, categoria, marca, precio, stock, descripcion, id]
     );
+
     res.json(result.rows[0]);
   } catch (err) {
-    console.error(err);
+    console.error("Error al actualizar producto:", err);
     res.status(500).json({ error: "Error al actualizar producto" });
   }
 });
 
-// Eliminar producto
+//  Eliminar producto
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
     await pool.query("DELETE FROM productos WHERE id = $1", [id]);
     res.json({ message: "Producto eliminado correctamente" });
   } catch (err) {
-    console.error(err);
+    console.error("Error al eliminar producto:", err);
     res.status(500).json({ error: "Error al eliminar producto" });
   }
 });

@@ -1,52 +1,67 @@
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f2f6fc;
-  margin: 0;
-  padding: 20px;
-  color: #333;
+/* ====== ESTILOS GENERALES ====== */
+* {
+  font-family: 'Poppins', sans-serif;
 }
 
-h1, h2 {
-  text-align: center;
-}
-
-form {
+/* Fondo degradado suave */
+.login-body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
   display: flex;
-  gap: 10px;
+  align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
 }
 
-input, button {
-  padding: 10px;
-  font-size: 14px;
+.index-body {
+  background: #f8f9fa;
+  min-height: 100vh;
 }
 
-button {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-button:hover {
-  background-color: #0056b3;
-}
-
-table {
+/* Login centrado */
+.login-container {
+  max-width: 400px;
   width: 100%;
-  border-collapse: collapse;
-  background: white;
+  padding: 20px;
 }
 
-th, td {
-  padding: 10px;
-  border: 1px solid #ccc;
-  text-align: center;
+.login-container .card {
+  border-radius: 15px;
+  overflow: hidden;
 }
 
-td button {
-  margin: 2px;
-  padding: 5px 10px;
+.login-container input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Tabla con bordes suaves */
+.table th {
+  font-weight: 600;
+  color: #495057;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+/* Botones en tabla */
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Animación suave al cargar */
+.card {
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .row.g-3 > div {
+    margin-bottom: 0.5rem;
+  }
 }
